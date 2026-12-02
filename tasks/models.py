@@ -9,6 +9,5 @@ class Task(models.Model):
     due_date = models.DateField()
     is_comeplete = models.BooleanField(default=False)
     
-
     def __str__(self):
-        return super().__str__()
+        return self.title
