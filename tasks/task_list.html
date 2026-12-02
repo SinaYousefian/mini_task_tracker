@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Tracker</title>
+</head>
+<body>
+
+    <h1>My Tasks</h1>
+    {% for task in tasks %}
+        <div>
+            <h2>{{ task.title }}</h2>
+
+            <p>{{ task.description }}</p>
+
+            <p>Due date: {{ task.due_date }}</p>
+
+            <p>
+                Status:
+                {% if task.is_completed %}
+                    Completed
+                {% else %}
+                    Not completed
+                {% endif %}
+            </p>
+
+            <a href="{% url 'task_detail' task.id %}">
+                Details
+            </a>
+
+            <a href="{% url 'task_edit' task.id %}">
+                Edit
+            </a>
+
+            <a href="{% url 'task_delete' task.id %}">
+                Delete
+            </a>
+        </div>
+
+        <hr>
+    {% empty %}
+        <p>No tasks available.</p>
+    {% endfor %}
+
+</body>
+</html>
