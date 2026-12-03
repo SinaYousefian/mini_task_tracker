@@ -7,5 +7,5 @@ urlpatterns = [
     path('create/', views.task_create, name='task_create'),
     path('<int:task_id>/edit/', views.task_edit, name='task_edit'),
     path('<int:task_id>/delete/', views.task_delete, name='task_delete'),
-    #path('<int:task_id>/toggle/', views.task_toggle, name='task_toggle'),
+    path('<int:task_id>/toggle/', views.task_toggle, name='task_toggle'),
 ]

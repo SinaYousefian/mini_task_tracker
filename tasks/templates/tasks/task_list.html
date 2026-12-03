@@ -40,6 +40,18 @@
             <a href="{% url 'task_delete' task.id %}">
                 Delete
             </a>
+
+            <form method="POST" action="{% url 'task_toggle' task.id %}">
+                {% csrf_token %}
+
+                <button type="submit">
+                    {% if task.is_completed %}
+                        Mark as Pending
+                    {% else %}
+                        Mark as Completed
+                    {% endif %}
+                </button>
+            </form>
         </div>
 
         <hr>
