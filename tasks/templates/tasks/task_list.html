@@ -41,6 +41,8 @@
                 Delete
             </a>
 
+            <br></br>
+
             <form method="POST" action="{% url 'task_toggle' task.id %}">
                 {% csrf_token %}
 
