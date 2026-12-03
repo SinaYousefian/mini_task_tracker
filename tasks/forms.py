@@ -15,3 +15,13 @@ class TaskForm(forms.ModelForm):
             'due_date': forms.DateInput(attrs={'type': 'date'}),
             'is_completed': forms.CheckboxInput(),
         }
+
+    def clean_title(self):
+        title = self.cleaned_data.get('title')
+
+        if not title or not title.strip():
+            raise forms.ValidationError(
+                "Title cannot be empty."
+            )
+
+        return title
