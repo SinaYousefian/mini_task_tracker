@@ -1,0 +1,117 @@
+
+/* General page settings */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background-color: #263b5e;
+    color: white;
+    padding: 20px 40px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Main content */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+/* Headings */
+h2 {
+    color: #263b5e;
+}
+
+/* Task cards */
+.task-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 20px 0;
+    background-color: #fff;
+}
+
+.task-card h3 {
+    margin-top: 0;
+}
+
+/* Links and buttons */
+a {
+    color: #2563a6;
+    margin-right: 10px;
+}
+
+button {
+    background-color: #2563a6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 9px 15px;
+    margin: 8px 5px 8px 0;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #194879;
+}
+
+/* Forms */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+/* Task statuses */
+.status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.completed {
+    background-color: #d9f2df;
+    color: #176b32;
+}
+
+.pending {
+    background-color: #fff0cc;
+    color: #805500;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}

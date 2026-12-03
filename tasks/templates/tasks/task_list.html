@@ -9,17 +9,19 @@
     <a href="{% url 'task_create' %}">Create New Task</a>
 
     {% for task in tasks %}
-        <div>
+        <div class="task-card">
             <h3>{{ task.title }}</h3>
 
             <p>{{ task.description }}</p>
             <p>Due date: {{ task.due_date }}</p>
 
-            <p>Status:
+            <p>
+                Status:
+
                 {% if task.is_completed %}
-                    Completed
+                    <span class="status completed">Completed</span>
                 {% else %}
-                    Pending
+                    <span class="status pending">Pending</span>
                 {% endif %}
             </p>
 
