@@ -14,7 +14,7 @@
     <form method="POST">
         {% csrf_token %}
 
-        <button type="submit">Yes, Delete</button>
+        <button type="submit">Yes, I am deleting with <span style="color: rgb(255, 50, 50);">full caution</span>!</button>
     </form>
 
     <a href="{% url 'task_list' %}">Cancel</a>
