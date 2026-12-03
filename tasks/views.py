@@ -52,3 +52,13 @@ def task_edit(request, task_id):
 
     context = {'form': form, 'task': task}
     return render(request, 'tasks/task_form.html', context)
+
+def task_delete(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+
+    if request.method == 'POST':
+        task.delete()
+        return redirect('task_list')
+
+    context = {'task': task}
+    return render(request, 'tasks/task_confirm_delete.html', context)
