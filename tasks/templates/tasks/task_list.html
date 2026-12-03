@@ -1,47 +1,31 @@
+{% extends 'tasks/base.html' %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Task Tracker</title>
-</head>
-<body>
+{% block title %}My Tasks{% endblock %}
 
-    <h1>My Tasks</h1>
+{% block content %}
 
-    <a href="{% url 'task_create' %}">
-        Create New Task
-    </a>
-    
+    <h2>My Tasks</h2>
+
+    <a href="{% url 'task_create' %}">Create New Task</a>
+
     {% for task in tasks %}
         <div>
-            <h2>{{ task.title }}</h2>
+            <h3>{{ task.title }}</h3>
 
             <p>{{ task.description }}</p>
-
             <p>Due date: {{ task.due_date }}</p>
 
-            <p>
-                Status:
+            <p>Status:
                 {% if task.is_completed %}
                     Completed
                 {% else %}
-                    Not completed
+                    Pending
                 {% endif %}
             </p>
 
-            <a href="{% url 'task_detail' task.id %}">
-                Details
-            </a>
-
-            <a href="{% url 'task_edit' task.id %}">
-                Edit
-            </a>
-
-            <a href="{% url 'task_delete' task.id %}">
-                Delete
-            </a>
-
-            <br></br>
+            <a href="{% url 'task_detail' task.id %}">Details</a>
+            <a href="{% url 'task_edit' task.id %}">Edit</a>
+            <a href="{% url 'task_delete' task.id %}">Delete</a>
 
             <form method="POST" action="{% url 'task_toggle' task.id %}">
                 {% csrf_token %}
@@ -58,8 +42,7 @@
 
         <hr>
     {% empty %}
-        <p>No tasks available.</p>
+        <p>No tasks available. Create your first task!</p>
     {% endfor %}
 
-</body>
-</html>
+{% endblock %}

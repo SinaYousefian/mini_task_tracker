@@ -1,14 +1,12 @@
+{% extends 'tasks/base.html' %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Task Details</title>
-</head>
-<body>
+{% block title %}Task Details{% endblock %}
 
-    <h1>Task Details</h1>
+{% block content %}
 
-    <h2>{{ task.title }}</h2>
+    <h2>Task Details</h2>
+
+    <h3>{{ task.title }}</h3>
 
     <p>
         <strong>Description:</strong>
@@ -27,16 +25,14 @@
 
     <p>
         <strong>Status:</strong>
+
         {% if task.is_completed %}
             Completed
         {% else %}
-            Not completed
+            Pending
         {% endif %}
     </p>
 
-    <a href="{% url 'task_list' %}">
-        Back to Task List
-    </a>
+    <a href="{% url 'task_list' %}">Back to Task List</a>
 
-</body>
-</html>
+{% endblock %}
